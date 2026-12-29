@@ -220,6 +220,31 @@
             </details>
           </article>
 
+          <article class="project editorial-grid" id="jornada-de-estudo" data-group="automation" aria-labelledby="jornada-title" itemscope itemtype="https://schema.org/SoftwareSourceCode">
+            <div class="project-copy">
+              <p class="project-stage">Projeto de bootcamp — DIO</p>
+              <h3 id="jornada-title" itemprop="name">Jornada de Estudo</h3>
+              <p itemprop="description">API de diário de estudos técnicos por voz inspirada no módulo de Spring AI da trilha Spring Boot da DIO. Permite registrar, listar, remanejar e resumir sessões de estudo por endpoints REST ou por comandos de voz em português com IA.</p>
+              <p>O backend em Java e Spring Boot segue uma arquitetura em camadas inspirada em DDD, mantendo regras de negócio, catálogo dinâmico de tópicos e cálculos determinísticos isolados do provedor de IA.</p>
+              <p class="project-stack"><strong>Tecnologias</strong> Java 21, Spring Boot 4, Spring AI (Google Gemini), MySQL, Gradle, Docker Compose, React e TypeScript.</p>
+              <ul class="inline-links">
+                <li><a href="https://github.com/caioSiqueiraSantos/jornada-de-estudo" target="_blank" rel="noopener noreferrer" itemprop="codeRepository">Repositório do Jornada de Estudo</a></li>
+              </ul>
+            </div>
+            <figure class="project-media">
+              <img src="assets/img/project-jornada-de-estudo.jpg" alt="Interface do Jornada de Estudo na aba Ditado por voz para registrar sessões de estudo por áudio ou arquivo" width="1917" height="800" loading="lazy" decoding="async">
+              <figcaption>Tela de ditado por voz da interface React</figcaption>
+            </figure>
+            <details class="project-details">
+              <summary>Decisões de engenharia</summary>
+              <ul>
+                <li><strong>Java e Spring Boot em camadas.</strong> O projeto separa <code>domain</code>, <code>application</code> e <code>infrastructure</code>, com casos de uso reutilizados tanto pelos controllers REST quanto pelas 5 ferramentas <code>@Tool</code> de Tool Calling do Spring AI.</li>
+                <li><strong>IA contextualizada sem acoplar o domínio.</strong> O <code>system-message.st</code> injeta em tempo de execução a data atual, o calendário dos últimos 14 dias e o catálogo real de tópicos e temas do MySQL, além de um fallback seguro para o tópico <code>OTHER</code>.</li>
+                <li><strong>Confiabilidade e testes.</strong> Datas em português (como "ontem" e "há 3 dias") são tratadas no <code>StudyDateParser</code>, o resumo semanal usa cálculos determinísticos em Java e validações de domínio impedem dados inválidos. Os testes unitários rodam com JUnit 5 e AssertJ sem Docker nem chave externa.</li>
+              </ul>
+            </details>
+          </article>
+
           <article class="project editorial-grid" id="servicore" data-group="architecture" aria-labelledby="servicore-title" itemscope itemtype="https://schema.org/SoftwareSourceCode">
             <div class="project-copy">
               <p class="project-stage">Projeto pessoal — MVP</p>
@@ -300,10 +325,10 @@
           <details class="tooling">
             <summary>Base tecnológica por finalidade</summary>
             <dl class="tools-list">
-              <div><dt>Desenvolvimento</dt><dd>Python, JavaScript, TypeScript, C#, React, Tailwind CSS, FastAPI, Flask, Node.js e .NET.</dd></div>
+              <div><dt>Desenvolvimento</dt><dd>Python, Java, JavaScript, TypeScript, C#, React, Tailwind CSS, Spring Boot, FastAPI, Flask, Node.js e .NET.</dd></div>
               <div><dt>Dados e BI</dt><dd>SQL, PostgreSQL, Oracle, MySQL, SQLite, Neon, EF Core e Power BI.</dd></div>
               <div><dt>Automação e operação</dt><dd>n8n, Power Automate, Docker, Docker Compose, Git e GitHub Actions.</dd></div>
-              <div><dt>IA aplicada</dt><dd>Gemini API, saídas estruturadas, engenharia de prompt e contextualização com revisão humana.</dd></div>
+              <div><dt>IA aplicada</dt><dd>Gemini API, Spring AI, Tool Calling, pipelines de áudio (STT e TTS), saídas estruturadas, engenharia de prompt e contextualização com revisão humana.</dd></div>
             </dl>
           </details>
         </div>
@@ -353,6 +378,8 @@
                   <li>Exemplos no próximo prompt</li>
                 </ol>
               </figure>
+              <p>No Jornada de Estudo, a mesma abordagem de domínio desacoplado é aplicada em Java com Spring Boot e Spring AI: o áudio é transcrito via STT, o <code>ChatClient</code> interpreta a intenção com contexto dinâmico do MySQL e aciona casos de uso reais via <code>@Tool</code>, e a resposta retorna em áudio via TTS enquanto regras e cálculos ficam em código determinístico.</p>
+              <a href="#jornada-de-estudo" class="text-link">Ver estudo de caso do Jornada de Estudo</a>
             </div>
 
             <div id="tab-automation" class="engineering-panel">
