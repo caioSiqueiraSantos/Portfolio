@@ -16,7 +16,7 @@
       const dark = root.dataset.theme === "dark";
       toggle.setAttribute("aria-pressed", String(dark));
       toggle.title = dark ? "Ativar modo claro" : "Ativar modo escuro";
-      themeColor.content = getComputedStyle(root).getPropertyValue("--background").trim();
+      themeColor.content = getComputedStyle(root).getPropertyValue("--surface").trim();
     }
 
     toggle.addEventListener("click", () => {

@@ -7,22 +7,21 @@
   --slate: #cbd5e1;
   --neutral: #f8fafc;
 
-  --background: var(--neutral);
-  --surface: #fff;
-  --surface-tint: #eef3f8;
+  --surface: var(--neutral);
+  --background: color-mix(in srgb, var(--neutral) 80%, var(--slate));
+  --surface-tint: color-mix(in srgb, var(--neutral) 65%, var(--slate));
   --text: var(--navy);
   --text-secondary: var(--graphite);
   --border: var(--slate);
-  --border-control: #738397;
+  --border-control: color-mix(in srgb, var(--graphite) 74%, var(--slate));
   --accent: var(--institutional-blue);
-  --accent-hover: #284d77;
+  --accent-hover: color-mix(in srgb, var(--institutional-blue) 65%, var(--navy));
   --accent-contrast: var(--neutral);
-  --accent-surface: #e2ebf5;
-  --inverse-background: var(--navy);
-  --focus: #235d94;
-  --success: #185b46;
-  --error: #a12a2a;
-  --shadow: 0 4px 12px rgb(15 23 42 / 7%);
+  --accent-surface: color-mix(in srgb, var(--neutral) 85%, var(--institutional-blue));
+  --inverse-background: var(--institutional-blue);
+  --inverse-border: color-mix(in srgb, var(--graphite) 72%, var(--slate));
+  --focus: var(--institutional-blue);
+  --shadow: 0 4px 12px color-mix(in srgb, var(--navy) 7%, transparent);
 
   --font-sans: Inter, "Segoe UI", system-ui, sans-serif;
   --text-small: 0.875rem;
@@ -59,19 +58,17 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --background: #101b2b;
-  --surface: #142033;
-  --surface-tint: #18263a;
+  --surface: var(--navy);
+  --background: color-mix(in srgb, var(--navy) 82%, var(--institutional-blue));
+  --surface-tint: color-mix(in srgb, var(--navy) 68%, var(--institutional-blue));
   --text: var(--neutral);
   --text-secondary: var(--slate);
-  --border: #394b63;
-  --accent: #adc8e7;
-  --accent-hover: #c9dbf1;
+  --border: var(--graphite);
+  --accent: var(--slate);
+  --accent-hover: var(--neutral);
   --accent-contrast: var(--navy);
-  --accent-surface: #263b56;
-  --inverse-background: #0b1320;
-  --focus: #a6d1ff;
-  --success: #8dd8b8;
-  --error: #ffb4b4;
-  --shadow: 0 4px 12px rgb(0 0 0 / 20%);
+  --accent-surface: var(--institutional-blue);
+  --inverse-background: color-mix(in srgb, var(--navy) 46%, var(--institutional-blue));
+  --focus: var(--neutral);
+  --shadow: 0 4px 12px color-mix(in srgb, var(--navy) 24%, transparent);
 }

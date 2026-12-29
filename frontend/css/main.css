@@ -89,11 +89,11 @@ button, summary {
 
 .section-inverse {
   --text: var(--neutral);
-  --text-secondary: #c3d0df;
-  --border: #51637a;
-  --accent: #e2ebf5;
-  --accent-hover: #fff;
-  --focus: #a6d1ff;
+  --text-secondary: var(--slate);
+  --border: var(--inverse-border);
+  --accent: var(--slate);
+  --accent-hover: var(--neutral);
+  --focus: var(--neutral);
 
   color: var(--text);
   background: var(--inverse-background);
@@ -413,6 +413,7 @@ button, summary {
 
 .site-footer {
   padding-block: var(--space-8);
+  background: var(--navy);
 }
 
 .footer-inner {

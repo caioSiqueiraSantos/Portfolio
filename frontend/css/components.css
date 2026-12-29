@@ -497,11 +497,12 @@ summary:hover {
 }
 
 .form-feedback[data-state="success"] {
-  color: var(--success);
+  color: var(--accent);
 }
 
 .form-feedback[data-state="error"] {
-  color: var(--error);
+  color: var(--text);
+  font-weight: 600;
 }
 
 @media (max-width: 63.9375rem) {
